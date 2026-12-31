@@ -1,0 +1,92 @@
+feature,area,priority,original,clone,notes
+Sign up with email and password,auth,must,yes,no,
+Sign up with phone number,auth,must,yes,no,OTP via SMS; provider lokal (mis. Twilio)
+Sign up with Google OAuth,auth,could,yes,no,opsional; OAuth 2.0 Google identity
+Sign up with Apple,auth,could,yes,no,wajib di iOS App Store; bisa ditunda
+Birth date / age gate at signup,auth,must,yes,no,X 13+; Peace 13+ atau sesuai UU PDP
+Email verification code,auth,must,yes,no,
+Pick unique username with live availability,auth,must,yes,no,reserved words + saran otomatis
+"Set display name, bio, avatar, cover",onboarding,must,yes,no,
+Pick topics and follow suggestions at signup,onboarding,should,yes,no,minat → seed feed For you
+Log in with email or username + password,auth,must,yes,no,dua langkah: identitas lalu password
+Password reset via email,auth,must,yes,no,
+Log out,auth,must,yes,no,
+Multiple accounts / switcher,auth,could,yes,no,
+Two-factor authentication (TOTP),auth,could,yes,no,
+Protected posts (private account),privacy,should,yes,no,ikut follow request & approval
+Compose text post with 280-char live counter,posting,must,yes,no,
+Attach up to 4 images with alt text,posting,must,yes,no,"grid 1–4, alt per gambar"
+"Upload video (short, transcode)",posting,should,yes,no,batasi durasi & ukuran di 1.0
+GIF picker,posting,could,yes,no,butuh penyedia GIF berlisensi (mis. Tenor API)
+"Create poll (2–4 options, 5 min–7 days)",posting,should,yes,no,"vote rahasia, hasil real-time"
+Add location to post,posting,could,yes,no,
+Hashtag and mention autocomplete in composer,posting,must,yes,no,
+Thread composer (add multiple posts),posting,must,yes,no,"Post all, hapus/reorder"
+Reply to post,posting,must,yes,no,"prefill @mention, tampil 'Replying to'"
+Quote post,posting,should,yes,no,
+"Repost (direct, toggle)",posting,must,yes,no,
+Delete post,posting,must,yes,no,
+Pin post on profile,posting,should,yes,no,
+Drafts (single and thread),posting,should,yes,no,autosave saat composer ditutup
+"Edit post within 1 hour, max 5 edits",posting,should,yes,no,tampilkan label 'diedit' + riwayat versi
+Undo post (5–60s window),posting,could,yes,no,di X ini fitur Premium
+Schedule post,posting,could,yes,no,
+Like / unlike post with count,engagement,must,yes,no,toggle optimistis + rollback
+Bookmark post (private),engagement,must,yes,no,
+"Share post (copy link, native share)",engagement,should,yes,no,
+View counts on post,engagement,should,yes,no,hitung tampilan unik per user/sesi
+Media viewer lightbox (prev/next),engagement,should,yes,no,
+Bookmarks screen,engagement,must,yes,no,
+Home timeline For you tab,timeline,must,yes,no,"versi sederhana: following + boost ringan dari sinyal like/repost, bukan ML"
+Following timeline (kronologis),timeline,must,yes,no,
+New-posts pill / live update,timeline,must,yes,no,SSE atau polling 30 dtk
+Infinite scroll with cursor pagination,timeline,must,yes,no,"cursor, bukan offset"
+Ranking / recommendation ML,timeline,skip,yes,no,tidak di-clone; X pakai Grok + ranking berat
+Ads / promoted posts,timeline,skip,yes,no,di luar cakupan produk
+"Profile header with bio, counts, join date",profile,must,yes,no,
+"Profile tabs: Posts, Replies, Reposts, Media, Likes",profile,must,yes,no,
+Edit profile,profile,must,yes,no,
+Follow / unfollow with button states,profile,must,yes,no,"Follow, Following, Follow back, Pending"
+Followers / Following lists,profile,must,yes,no,
+Follow requests approve / deny,profile,should,yes,no,hanya untuk akun protected
+Block account,profile,must,yes,no,"putus follow dua arah, tutup DM & interaksi"
+Mute account,profile,must,yes,no,tidak memberi tahu target
+Report post or account,profile,should,yes,no,masuk antrean admin
+Verified badge,profile,skip,yes,no,X Premium; untuk Peace cukup badge admin kalau perlu nanti
+Search posts by keyword / hashtag,search,must,yes,no,Postgres full-text search
+Search tabs Top / Latest / People / Media,search,must,yes,no,
+"Advanced search filters (date, from, min likes)",search,should,yes,no,
+Trends list (topics),search,should,yes,no,"dihitung dari volume post, tanpa kurasi manual"
+Saved searches,search,could,yes,no,
+Who to follow suggestions,search,should,yes,no,graph: follow-of-follow + mutual
+Explore page with categorized trends,search,could,yes,no,
+Lists (curated timelines),search,could,yes,no,
+"Notifications feed (like, reply, repost, quote, mention, follow)",notifications,must,yes,no,
+Unread badge + All / Mentions tabs,notifications,must,yes,no,
+Push notifications (web push / mobile),notifications,should,yes,no,
+Email notification digests,notifications,could,yes,no,
+Advanced mute (mute words / notifications),notifications,could,yes,no,
+Direct messages 1:1,dm,should,yes,no,realtime via WebSocket/SSE
+New message recipient picker,dm,should,yes,no,
+Message requests for non-followers,dm,should,yes,no,Accept / Delete
+Group DM,dm,could,yes,no,
+DM image attachment,dm,should,yes,no,
+Read receipts toggle,dm,could,yes,no,
+Search within DMs,dm,should,yes,no,
+DM audio / video calls,dm,skip,yes,no,di luar 1.0
+DM end-to-end encryption,dm,skip,yes,no,1.0 cukup TLS; E2E di luar cakupan
+"Account settings (username, email, phone, password)",settings,must,yes,no,
+"Privacy & safety settings (protected, discoverability, DM policy)",settings,must,yes,no,
+Notification preferences,settings,should,yes,no,
+Display settings: theme system / light / dark,settings,must,yes,no,Material You dynamic color
+Muted and blocked accounts list,settings,must,yes,no,
+"Accessibility options (text size, alt text)",settings,should,yes,no,
+Data export / deactivate account,settings,could,yes,no,
+Communities,extra,could,yes,no,di luar 1.0; butuh moderator & rules
+Spaces / live audio,extra,skip,yes,no,
+Live video streaming,extra,skip,yes,no,
+Grok AI assistant,extra,skip,yes,no,
+Premium subscription & paid verification,extra,skip,yes,no,tidak memakai X API atau bayar ke X
+Creator subscriptions / revenue sharing,extra,skip,yes,no,
+Translate posts,extra,could,yes,no,machine translation API
+Custom timelines / pinned feeds,extra,skip,yes,no,Grok-powered di X
