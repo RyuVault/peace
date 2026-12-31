@@ -98,7 +98,6 @@ async function main() {
       const a = await client.query(
         `insert into public.auth_users (email, password_hash, email_verified_at, signup_birth_date)
          values ($1, $2, now(), date '1996-05-12')
-         on conflict (email) do update set password_hash = excluded.password_hash
          returning id`,
         [`${u.username}@peace.local`, pw],
       );
@@ -111,7 +110,7 @@ async function main() {
         [id, u.username, u.name, u.bio, u.location || null, u.website || null, u.role || 'user', ['jade', 'clay', 'amber', 'plum', 'slate'][USERS.indexOf(u) % 5]],
       );
       for (const topic of u.topics) {
-        await client.query(`insert into public.user_interests (user_id, topic) values ($1, $2) on conflict do nothing`, [id, topic]);
+        await client.query(`insert into public.profile_interests (user_id, topic) values ($1, $2) on conflict do nothing`, [id, topic]);
       }
     }
     // Follow: tiap user mengikuti ryo dan 2 user lain secara bergiliran.
@@ -121,7 +120,7 @@ async function main() {
         if (i === j) continue;
         if (j === 0 || j === (i % (names.length - 1)) + 1 || (i + j) % 3 === 0) {
           await client.query(
-            `insert into public.follows (follower_id, following_id, state) values ($1, $2, 'accepted') on conflict do nothing`,
+            `insert into public.follows (follower_id, followee_id, state, accepted_at) values ($1, $2, 'accepted', now()) on conflict do nothing`,
             [ids[names[i]], ids[names[j]]],
           );
         }

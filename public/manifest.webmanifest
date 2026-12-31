@@ -1,0 +1,15 @@
+{
+  "name": "Peace",
+  "short_name": "Peace",
+  "description": "Obrolan ringan, ruang yang tenang.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5fbf7",
+  "theme_color": "#056b5c",
+  "lang": "id",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
